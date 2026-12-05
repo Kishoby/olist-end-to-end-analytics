@@ -67,7 +67,7 @@ Power BI (see POWERBI_GUIDE.md): sales, customers, delivery, sellers, risk model
 - The High band holds 28% of all late orders; its precision is 9.5% (2.2x the 4.4% base rate).
 - Strongest signals: recent late rate of the customer's state, the promised delivery window (its relationship is not a straight line), the seller's recent late rate, and the customer state.
 
-## Limitations (state these honestly)
+## Limitations 
 
 - The model is a **moderate** predictor, not a precise one. Late delivery depends on carrier events that are unknown at purchase time.
 - Predicted probabilities drift between periods (the late rate fell from 11.8% in validation to 4.4% in test), so use the **risk bands for ranking**, not the raw probabilities as literal chances.
