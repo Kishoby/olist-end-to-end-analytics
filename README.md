@@ -28,22 +28,6 @@ ml_features, ml_late_predictions, ml_model_metrics, ml_feature_importance, ml_li
 Power BI (see POWERBI_GUIDE.md): sales, customers, delivery, sellers, risk model, insights
 ```
 
-## How to run
-
-1. Install: Python 3.10+, SQL Server (Developer/Express) + ODBC Driver 17 or 18, SSMS, Power BI Desktop.
-2. `pip install -r requirements.txt`
-3. Put the 9 CSV files in `C:\olist` (or set `OLIST_DATA_DIR`). Create an empty database: `CREATE DATABASE OlistDB;`
-4. If your SQL Server is not `localhost` with Windows login, set `OLIST_DB_URL` (see `python/config.py`).
-5. `cd python` then `python run_pipeline.py` (ETL, star schema, analysis, features, model, validation).
-6. In SSMS run `sql/03_analysis_queries.sql`, `sql/04_views_indexes_procs.sql`, `sql/05_ml_integration.sql`.
-7. Build the report with `POWERBI_GUIDE.md`.
-
-No SQL Server? `python run_pipeline.py --no-sql` with `OLIST_DB_URL=sqlite:///olist.db` runs everything except the
-T-SQL files (the star schema is rebuilt in pandas by `00_build_star_sqlite.py`).
-
-Step by step, when you want to run one stage at a time: `01_etl.py`, then `sql/01_data_quality.sql` and
-`sql/02_star_schema.sql`, then `02_analysis.py`, `03_feature_engineering.py`, `04_train_model.py`, `05_validate.py`.
-
 ## What each stage does
 
 | Stage | Files | What to explain in an interview |
@@ -56,7 +40,7 @@ Step by step, when you want to run one stage at a time: `01_etl.py`, then `sql/0
 | Validation | `python/05_validate.py`, `sql/05_ml_integration.sql` | 28 checks across ETL, star schema, features, model, plus the exact numbers the Power BI cards must show |
 | Dashboard | `POWERBI_GUIDE.md` | 7 pages including the model results and a recommendations page |
 
-## Results (from a full run on the provided data)
+## Results 
 
 **Data:** 112,650 order items, 96,470 delivered orders with a known outcome, item revenue 13,591,643.70. Overall late rate 6.77%.
 
